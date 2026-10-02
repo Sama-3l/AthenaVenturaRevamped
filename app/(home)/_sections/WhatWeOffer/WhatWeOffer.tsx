@@ -5,82 +5,85 @@ import PackageCard from './_components/PackageCard/PackageCard'
 export default function WhatWeOffer() {
   return (
     <div className='pb-24'>
-        <PageHeader title="What we offer" className = "text-(--color-foreground) border-(--color-foreground) pt-12"/>
-        <div className='py-8 md:py-16 sm:px-6 px-4'>
-          <p className='font-(family-name:--font-fustat) tracking-[-0.5%] text-[12px] sm:text-[16px]'>Every engagement starts with a scoping call. Prices are starting points.</p>
-          <div className='lg:items-start columns-1 sm:columns-2 gap-4 pt-6 lg:grid lg:grid-cols-4 lg:gap-4'>
-            <PackageCard title="Pixel" deadline={'1-2 weeks'} description={'Curating first impressions.'} core={{
-            "UI": [
-              "Brand & UI wireframes",
-              "High-Fidelity Screens",
-              "Responsive Design",
-              "Component Library"
-            ],
-            "HANDOFF": [
-              "Figma File",
-              "Asset Exports"
-            ]
-          }} expansion={[
-            "Full Brand Identity System",
-            "Prototype",
-            "Advanced Motion Design",
-            "Design Audit"
-          ]} amount={'$349'} />
-            <PackageCard title="Signal" deadline={'2-3 weeks'} description={'Get me some internet money.'} core={{
+      <PageHeader title="What we offer" className="text-(--color-foreground) border-(--color-foreground) pt-12" />
+      <div className='py-8 md:py-16 sm:px-6 px-4'>
+        <p className='font-(family-name:--font-fustat) tracking-[-0.5%] text-[12px] sm:text-[16px]'>Every engagement starts with a scoping call. Prices are starting points.</p>
+        <div className='lg:items-start columns-1 sm:columns-2 gap-4 pt-6 lg:grid lg:grid-cols-4 lg:gap-4'>
+          <PackageCard title="Branding" deadline={'2-4 weeks'} description={'Curating first impressions.'} core={{
             "Core": [
-              "Everything in Pixel core",
-              "Sales funnels, business portfolio, etc.",
-              "No-Code Framer, Webflow Development",
-              "Up to 5-6 pages",
-              "High-converting landing page",
-              "Copywriting",
-              "Mobile-first and optimized design",
+              "Logo Suite",
+              "Typography",
+              "Brand Strategy",
+              "Brand Patterns",
+              "Brand Concepts",
+              "Visual Direction",
+              "Brand Guidelines",
+              "Creative Direction",
+              "Brand Moodboards",
+              "Photography Direction",
+              "Comprehensive Color Palette",
+            ]
+          }} expansion={[]} setBudget={true} amount={'$699'} />
+          <PackageCard title="Web Solutions" deadline={'3-10 weeks'} description={'Get me some internet money.'} core={{
+            "Core": [
+              "5-7 Pages",
               "Basic SEO",
-              "30-day post launch support window",
+              "Custom Backend Setup",
+              "Contact Form/Lead Capture",
+              "GA4 + Search Console Setup",
+              "Custom Responsive UI Design",
+              "Webflow/Framer Development",
             ]
           }} expansion={[
-            "Shopify custom or template store",
-            "Next.js custom web apps",
-            "Product & promo asset design",
-            "CMS / blog",
-            "Advanced SEO"
-          ]} amount={'$799'} />
-            <PackageCard title="Foundation" deadline={'8-12 weeks'} description={'An app built to pay for itself.'} core={{
+            "Advanced SEO",
+            "Third-party integrations",
+            "Custom Web App Development",
+            "E-Commerce Shopify Development",
+            "Multi-language/multi-region support"
+          ]} amount={'$999'} />
+          <PackageCard title="App Curator" deadline={'8-12 weeks'} description={'An app built to run itself.'} core={{
             "Core": [
-              "Everything in Pixel core",
-              "System design",
-              "Cross-Platform Flutter application",
-              "Push notifications",
-              "Template admin panel",
               "QA Testing",
-              "Payments Integration",
-              "60-days post-launch support window",
-              "Deployment plans",
-              "App release strategies"
+              "Push Notifications",
+              "Business-led Core Features",
+              "On-Brand Custom UI Design",
+              "No-Code Control-Room Dashboard",
+              "Landing Page + Waitlist to launch from",
+              "Cross-Platform Build (iOS & Android)",
+              "App Release & Deployment Strategy",
             ]
           }} expansion={[
-            "Advanced Maps SDK implementation",
-            "Encrypted messaging",
-            "Third-party APIs",
-            "CI/CD Pipelines",
-            "Custom Next.js admin panel"
-          ]} amount={'$2,800'} main={true} />
-            <PackageCard title="Monolith" deadline={'16-24 weeks'} description={'Make me one with everything'} core={{
+            "Control-Room access control for team members",
+            "Complex logic engines",
+            "Automated Shipping Pipelines",
+            "Secure payment & subscriptions",
+            "SDK Development",
+            "Multi-sided platforms",
+            "Third-party integrations"
+          ]} amount={'$2,499'} />
+          <PackageCard title="Monolith" deadline={'20-26 weeks'} description={'Make me one with everything.'} core={{
             "Core": [
-              "Everything in Foundation",
-              "Everything in Signal",
-              "Revenue & investment-cycle roadmap",
-              "Shared Design Systems",
-              "SEO & analytics",
-              "90-days post-launch support"
+              "Everything in Branding core",
+              "Everything in App Curator core",
+              "Everything in Web Solutions core",
+              "Unified brand, app & web design system",
+              "Single dedicated project lead",
             ]
           }} expansion={[
-            "Complete ecom solution",
-            "Data dashboards & analytics",
-            "Social, content & ad management"
-          ]} amount={'$5,200'} />
-          </div>
+            "Control-Room access control for team members",
+            "Complex logic engines",
+            "Automated Shipping Pipelines",
+            "Secure payment & subscriptions",
+            "Multi-sided platforms",
+            "Dynamic Content",
+            "E-com Shopify Development",
+            "Advanced SEO",
+            "Custom Web App Development",
+            "Third-party integrations",
+            "Multi-language/multi-region support"
+          ]} amount={'$3,999'} main={true} />
         </div>
+      </div>
     </div>
   )
 }
