@@ -50,7 +50,7 @@ export default function Cta() {
     `}>
       <div className={styles.cta_note}>
         <div className={styles.dot}></div>
-        <p>2 slots available for {formatter.format(nextMonth)}'26</p>
+        <p>2 slots available for {formatter.format(nextMonth)}'27</p>
       </div>
       <div className={styles.cta_buttons}>
         <button
