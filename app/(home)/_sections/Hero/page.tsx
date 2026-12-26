@@ -1,5 +1,5 @@
 "use client"
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from "next/image";
 import { GradienBackground } from "../../../_components/gradient_background";
 import styles from './hero.module.css';
@@ -59,7 +59,6 @@ export default function HeroSection() {
     const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1);
     const [brand, setBrand] = useState<'deve' | 'paisa' | null>(null)
 
-    // position and size of each logo for the current hover state
     const logoState = (name: 'deve' | 'paisa') => {
         if (!brand) return 'translate-x-0 scale-100'
         if (brand === name) {
@@ -68,13 +67,34 @@ export default function HeroSection() {
         return `z-0 scale-75 opacity-60 ${name === 'deve' ? '-translate-x-1.5' : 'translate-x-1.5'}`
     }
 
-    const hoverProps = (name: 'deve' | 'paisa') => ({
+        const hoverProps = (name: 'deve' | 'paisa') => ({
         tabIndex: 0,
-        onMouseEnter: () => setBrand(name),
-        onMouseLeave: () => setBrand(null),
-        onFocus: () => setBrand(name),
+        'data-brand': name,
+        // mouse: follow the pointer
+        onPointerEnter: (e: React.PointerEvent) => {
+            if (e.pointerType === 'mouse') setBrand(name)
+        },
+        onPointerLeave: (e: React.PointerEvent) => {
+            if (e.pointerType === 'mouse') setBrand(null)
+        },
+        // touch and pen: tap to select
+        onPointerUp: (e: React.PointerEvent) => {
+            if (e.pointerType !== 'mouse') setBrand(name)
+        },
+        // keyboard only, so a mouse click doesn't count
+        onFocus: (e: React.FocusEvent) => {
+            if (e.currentTarget.matches(':focus-visible')) setBrand(name)
+        },
         onBlur: () => setBrand(null),
     })
+
+    useEffect(() => {
+        const reset = (e: PointerEvent) => {
+            if (!(e.target as Element).closest('[data-brand]')) setBrand(null)
+        }
+        document.addEventListener('pointerdown', reset)
+        return () => document.removeEventListener('pointerdown', reset)
+    }, [])
 
     const next = () => setActive((mode) => (mode === 'saas' ? 'lifestyle' : 'saas'))
 
