@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import styles from './styles/image_carousel.module.css'
 
-export default function ImageCarousel({images} : {images : string[]}) {
+export default function ImageCarousel({images, dimension = 300} : {images : string[], dimension: number}) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [hovered, setHovered] = useState(false)
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 })
@@ -75,6 +75,8 @@ export default function ImageCarousel({images} : {images : string[]}) {
   }
 
   const handleTouchEnd = () => setIsDragging(false)
+  const imageClass = 'h-[calc(var(--img-h)*0.8)] md:h-(--img-h) w-auto max-w-none shrink-0 pointer-events-none'
+  const imageStyle = { '--img-h': `${dimension}px` } as React.CSSProperties
 
   return (
     <div
@@ -101,12 +103,32 @@ export default function ImageCarousel({images} : {images : string[]}) {
       <div className={styles.image_carousel_track} ref={trackRef}>
         <div className={styles.image_set}>
           {images.map((image, index) => (
-            <Image key={index} src={image} height={300} width={300} alt="" unoptimized loading="eager" className="h-60 md:h-75 w-auto shrink-0 pointer-events-none" />
+            <Image
+              key={index}
+              src={image}
+              width={dimension}
+              height={dimension}
+              alt=""
+              unoptimized
+              loading="eager"
+              className={imageClass}
+              style={imageStyle}
+            />
           ))}
         </div>
         <div className={styles.image_set}>
           {images.map((image, index) => (
-            <Image key={index} src={image} height={300} width={300} alt="" unoptimized loading="eager" className="h-60 md:h-75 w-auto shrink-0 pointer-events-none"  />
+            <Image               
+              key={index}
+              src={image}
+              width={dimension}
+              height={dimension}
+              alt=""
+              unoptimized
+              loading="eager"
+              className={imageClass}
+              style={imageStyle}
+            />
           ))}
         </div>
       </div>

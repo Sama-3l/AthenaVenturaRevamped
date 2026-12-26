@@ -1,0 +1,8 @@
+.hero_title {
+  font-family: var(--font-fustat);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 16px;
+  letter-spacing: -0.05em;
+  color: var(--color-foreground);
+}

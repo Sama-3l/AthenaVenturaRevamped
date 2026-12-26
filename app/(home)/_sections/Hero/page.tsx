@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import Image from "next/image";
 import { GradienBackground } from "../../../_components/gradient_background";
 import styles from './hero.module.css';
+import SelectedWorks from '../SelectedWorks/SelectedWorks';
 
 type Mode = 'saas' | 'lifestyle'
 
@@ -100,7 +101,7 @@ export default function HeroSection() {
 
     return (
         <section id="home">
-            <div className="relative h-screen max-sm:h-auto max-sm:min-h-screen">
+            <div className="relative min-h-screen">
                 <GradienBackground />
                 <div className='flex flex-row justify-between w-full p-8 max-lg:p-6 max-sm:flex-col max-sm:gap-8'>
                     <div className={`w-full max-sm:order-2 ${styles.para}`}>
@@ -192,10 +193,14 @@ export default function HeroSection() {
                     aria-label={CONTENT[active].cta.join(' ')}
                 >
                     <AnimatedWords key={active} lines={CONTENT[active].cta} />
-                </h2>
+                </h2>                
 
                 {/* The floating CTA buttons line themselves up with this spot (40px below the title) */}
                 <div id="cta-anchor" className="mt-10 h-12" />
+
+                <div className="relative z-10 w-full px-8 max-sm:px-4 pt-10 pb-32">
+                    <SelectedWorks />
+                </div>
             </div>
         </section>
     )
