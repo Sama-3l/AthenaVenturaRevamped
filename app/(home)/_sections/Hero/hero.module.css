@@ -58,6 +58,10 @@
   animation: blink 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
+.title_button_active{
+  font-weight: 900;
+}
+
 .cta_note {
   font-size: 12px;
   color: var(--color-system-green);
