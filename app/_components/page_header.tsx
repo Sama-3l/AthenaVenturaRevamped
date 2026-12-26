@@ -20,7 +20,7 @@ export default function PageHeader({
         ${className}
       `}
     >
-      <h1 className="page-title">{title}</h1>
+      <h2 className="page-title">{title}</h2>
 
       {subtitle && (
         <p className="page-subtitle text-end">

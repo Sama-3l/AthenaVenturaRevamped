@@ -8,7 +8,7 @@ const BOTTOM_GAP = 32
 
 export default function Cta() {
   const buttonsRef = useRef<HTMLDivElement>(null)
-  const theme = useTheme()
+  const theme = useTheme(0.9)
   const pathname = usePathname()
   const router = useRouter()
 
@@ -83,10 +83,10 @@ export default function Cta() {
       <div ref={buttonsRef} className={styles.cta_buttons}>
         <button
           className={styles.btn_outline}
-          data-text="Get a Free Brand Audit"
+          data-text="Get a Free Brand/Idea Audit"
           onClick={() => window.open("https://tally.so/r/0QJd16", "_blank", "noopener,noreferrer")}
         >
-          <span>Get a Free Brand Audit</span>
+          <span>Get a Free Brand/Idea Audit</span>
         </button>
         <button className={styles.btn_primary} data-text="Book a call" onClick={() => scrollToSection("reach-out")}>
           <span>Book a call</span>

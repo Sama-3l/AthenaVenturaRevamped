@@ -12,8 +12,8 @@ export default function Home() {
     <div className="w-full">
       {/* {!loaded && <LoadingScreen onComplete={handleComplete} gradientLoaded={gradientLoaded}/>} */}
       <div>
-        <HeroSection />
         <div className="flex flex-col">
+          <HeroSection />
           <section id="what-we-do">
             <div data-theme="inverted">
               <WhatWeDo />

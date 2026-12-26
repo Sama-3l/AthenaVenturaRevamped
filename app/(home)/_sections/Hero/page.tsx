@@ -135,17 +135,21 @@ export default function HeroSection() {
 
                             {/* Both titles share one grid cell, so the column never changes width */}
                             <div className='grid w-fit'>
-                                {MODES.map((mode) => (
-                                    <h2
-                                        key={mode}
-                                        className={`col-start-1 row-start-1 ${styles.hero_title} ${mode === active ? '' : 'invisible'}`}
-                                        aria-hidden={mode !== active}
-                                        aria-label={CONTENT[mode].title.join(' ')}
-                                    >
-                                        {/* key restarts the animation on every switch */}
-                                        <AnimatedWords key={`${mode}-${active}`} lines={CONTENT[mode].title} />
-                                    </h2>
-                                ))}
+                                {MODES.map((mode) => {
+                                    // the hidden copy only holds the space, so it doesn't need to be a heading
+                                    const Tag = mode === active ? 'h1' : 'div'
+                                    return (
+                                        <Tag
+                                            key={mode}
+                                            className={`col-start-1 row-start-1 ${styles.hero_title} ${mode === active ? '' : 'invisible'}`}
+                                            aria-hidden={mode !== active}
+                                            aria-label={mode === active ? CONTENT[mode].title.join(' ') : undefined}
+                                        >
+                                            {/* key restarts the animation on every switch */}
+                                            <AnimatedWords key={`${mode}-${active}`} lines={CONTENT[mode].title} />
+                                        </Tag>
+                                    )
+                                })}
                             </div>
 
                             <div className='flex flex-row flex-wrap w-fit gap-3 max-lg:gap-2 items-center'>

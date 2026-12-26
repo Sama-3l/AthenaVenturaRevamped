@@ -9,6 +9,7 @@ export default function NavBar() {
   const [hovered, setHovered] = useState(false)
   const [activeSection, setActiveSection] = useState<string | null>(null)
   const theme = useTheme()
+  const logoTheme = useTheme(0.1)
   const pathname = usePathname()
   const router = useRouter()
   const menuItems = [
@@ -52,11 +53,11 @@ export default function NavBar() {
   }, [])
 
   return (
-    <div className={`${styles.navbar} ${theme === 'inverted' ? styles.navbar_inverted : ''}`}>
+    <div className={`${styles.navbar}`}>
       <div className={`${styles.overlay} ${hovered ? styles.overlay_visible : ''}`} />
-      <div className="md:hidden">
+      <div className={`md:hidden ${logoTheme === 'inverted' ? styles.navbar_inverted : ''}`}>
         <Image
-          className={styles.logo}
+          className={`${styles.logo}`}
           src="/logo_white.svg"
           alt="Athena Ventura"
           width={36}
@@ -66,17 +67,17 @@ export default function NavBar() {
       </div>
 
       {/* md and up: text logo */}
-      <div className="hidden md:block">
-        <h1
+      <div className={`hidden md:block ${logoTheme === 'inverted' ? styles.navbar_inverted : ''}`}>
+        <h2
           className={styles.logo}
           onClick={() => pathname !== '/' ? router.push('/') : scrollToSection("home")}
         >
           Athena Ventura
-        </h1>
+        </h2>
       </div>
       
       <div
-        className={styles.menu}
+        className={`${styles.menu} ${theme === 'inverted' ? styles.navbar_inverted : ''}`}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
