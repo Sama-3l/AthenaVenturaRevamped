@@ -107,9 +107,9 @@ export default function HeroSection() {
                                 </div>
                                 <div className='w-auto'>
                                     Currently working with{' '}
-                                    <u className='cursor-pointer' {...hoverProps('deve')}>Devé</u>
+                                    <a href='https://deve.co.in/' target="_blank" rel="noopener noreferrer"><u className='cursor-pointer' {...hoverProps('deve')}>Devé</u></a>
                                     {' '}and{' '}
-                                    <u className='cursor-pointer' {...hoverProps('paisa')}>Paisa Rupay</u>
+                                    <a href='https://paisarupay.com/' target="_blank" rel="noopener noreferrer"><u className='cursor-pointer' {...hoverProps('paisa')}>Paisa Rupay</u></a>
                                 </div>
                             </div>
 
