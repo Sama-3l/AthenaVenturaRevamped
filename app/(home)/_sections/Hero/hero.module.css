@@ -5,10 +5,10 @@
 
 .para {
   font-family: var(--font-fustat);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 16px;
   line-height: 20px;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.04em;
   color: var(--color-foreground);
 }
 

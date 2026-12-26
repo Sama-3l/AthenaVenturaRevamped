@@ -52,7 +52,7 @@ function ButtonContent({ label, active }: { label: string, active: boolean }) {
 }
 
 export default function HeroSection() {
-    const [active, setActive] = useState<Mode>('lifestyle')
+    const [active, setActive] = useState<Mode>('saas')
 
     const formatter = new Intl.DateTimeFormat('en', { month: 'long' });
     const now = new Date();
