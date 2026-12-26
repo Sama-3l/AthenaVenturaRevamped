@@ -3,6 +3,7 @@
 :root {
   --foreground: #FFF9F2;
   --background: #1C1C1C;
+  --deve-primary: #113825;
   --primary-color: #E33E3C;
   --gradient-bottom: #363636;
   --system-green : #00C257;
@@ -12,6 +13,7 @@
   --color-background:       var(--background);
   --color-foreground:       var(--foreground);
   --color-primary:          var(--primary-color);
+  --color-deve-primary:     var(--deve-primary);
   --color-gradient-bottom:  var(--gradient-bottom);
   --color-system-green:  var(--system-green);
   --my-gradient: linear-gradient(180deg, var(--background), var(--gradient-bottom));
@@ -20,14 +22,6 @@
 body {
   background: var(--background);
   color: var(--foreground);
-}
-
-h1.logo {
-  font-family: var(--font-ibarra-italic);
-  font-size: 8vw;
-  letter-spacing: -5%;
-  color: var(--primary-color);
-  z-index: 0;
 }
 
 .heroGradient {

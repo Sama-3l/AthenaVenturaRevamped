@@ -99,7 +99,7 @@
   50%       { opacity: 0.3; transform: scale(0.7); }
 } */
 
-.logo {
+/* .logo {
   position: absolute;
   top: 0;
   right: 0;
@@ -108,10 +108,26 @@
   z-index: 100;
   transition: filter 0.5s ease;
   cursor: pointer;
+} */
+
+.logo {
+  font-family: var(--font-ibarra-italic);
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin-right: 32px;
+  padding-top: 32px;
+  font-size: 32px;
+  line-height: 24px;
+  letter-spacing: -5%;
+  color: var(--primary-color);
+  z-index: 0;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .navbar_inverted .logo {
-  filter: invert(1);
+  color: var(--color-background)
 }
 
 .navbar_inverted .text {
@@ -171,4 +187,10 @@
   opacity: 1;
   transform: translateX(0);
   animation: none;
+}
+
+@media (width <= 48rem ) {
+  .navbar_inverted .logo {
+    filter: invert(1);
+  } 
 }

@@ -54,7 +54,26 @@ export default function NavBar() {
   return (
     <div className={`${styles.navbar} ${theme === 'inverted' ? styles.navbar_inverted : ''}`}>
       <div className={`${styles.overlay} ${hovered ? styles.overlay_visible : ''}`} />
-      <Image className={styles.logo} src="/logo_white.svg" alt="My Logo" width={36} height={100} onClick={() => pathname !== '/' ? router.push('/') : scrollToSection("home")} />
+      <div className="md:hidden">
+        <Image
+          className={styles.logo}
+          src="/logo_white.svg"
+          alt="Athena Ventura"
+          width={36}
+          height={100}
+          onClick={() => pathname !== '/' ? router.push('/') : scrollToSection("home")}
+        />
+      </div>
+
+      {/* md and up: text logo */}
+      <div className="hidden md:block">
+        <h1
+          className={styles.logo}
+          onClick={() => pathname !== '/' ? router.push('/') : scrollToSection("home")}
+        >
+          Athena Ventura
+        </h1>
+      </div>
       
       <div
         className={styles.menu}

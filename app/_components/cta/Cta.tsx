@@ -1,13 +1,13 @@
 "use client"
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import styles from './cta.module.css'
 import { useTheme } from '@/app/lib/ThemeContext'
-import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 
+const BOTTOM_GAP = 32
+
 export default function Cta() {
-  const [visible, setVisible] = useState(true)
-  const [lastScrollY, setLastScrollY] = useState(0)
+  const buttonsRef = useRef<HTMLDivElement>(null)
   const theme = useTheme()
   const pathname = usePathname()
   const router = useRouter()
@@ -24,41 +24,69 @@ export default function Cta() {
   }
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY
-      if (currentScrollY > lastScrollY && currentScrollY > 50) {
-        setVisible(false)
-      } else {
-        setVisible(true)
+    let frame = 0
+
+    const place = () => {
+      const buttons = buttonsRef.current
+      if (!buttons) return
+
+      const anchor = document.getElementById('cta-anchor')
+      let offset = 0
+
+      if (anchor) {
+        const scroll = Math.max(window.scrollY, 0)
+        // where the anchor sits when the page is not scrolled
+        const start = anchor.getBoundingClientRect().top + window.scrollY
+        const rest = window.innerHeight - BOTTOM_GAP - buttons.offsetHeight
+
+        offset = start <= rest
+          // title visible on load: buttons begin under it, then ease down to the resting spot
+          ? Math.min(0, start + scroll - rest)
+          // title below the fold: buttons travel with it, then stop at the resting spot
+          : Math.max(0, start - scroll - rest)
       }
-      setLastScrollY(currentScrollY)
+
+      buttons.style.transform = `translateY(${offset}px)`
+      buttons.style.visibility = 'visible'
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [lastScrollY])
+    const schedule = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(place)
+    }
+
+    schedule()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    // re-measure when fonts, images or a new page change the layout
+    const observer = new ResizeObserver(schedule)
+    observer.observe(document.body)
+
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      observer.disconnect()
+    }
+  }, [pathname])
 
   const formatter = new Intl.DateTimeFormat('en', { month: 'long' });
   const now = new Date();
   const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1);
 
   return (
-    <div className={`
-      ${styles.cta_bar}
-      ${visible ? styles.cta_visible : styles.cta_hidden}
-      ${theme === 'inverted' ? styles.cta_inverted : ''}
-    `}>
-      <div className={styles.cta_note}>
+    <div className={`${styles.cta_bar} ${theme === 'inverted' ? styles.cta_inverted : ''}`}>
+      {/* <div className={styles.cta_note}>
         <div className={styles.dot}></div>
-        <p>2 slots available for {formatter.format(nextMonth)}'27</p>
-      </div>
-      <div className={styles.cta_buttons}>
+        <p>2 slots available for {formatter.format(nextMonth)}&apos;{String(nextMonth.getFullYear()).slice(-2)}</p>
+      </div> */}
+      <div ref={buttonsRef} className={styles.cta_buttons}>
         <button
           className={styles.btn_outline}
-          data-text="Get a Free Idea Consultancy"
+          data-text="Get a Free Brand Audit"
           onClick={() => window.open("https://tally.so/r/0QJd16", "_blank", "noopener,noreferrer")}
         >
-          <span>Get a Free Idea Consultancy</span>
+          <span>Get a Free Brand Audit</span>
         </button>
         <button className={styles.btn_primary} data-text="Book a call" onClick={() => scrollToSection("reach-out")}>
           <span>Book a call</span>

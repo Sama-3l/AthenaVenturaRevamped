@@ -1,0 +1,165 @@
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.para {
+  font-family: var(--font-fustat);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.025em;
+  color: var(--color-foreground);
+}
+
+.hero_title {
+  font-family: var(--font-fustat);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 28px;
+  letter-spacing: -0.05em;
+  color: var(--color-foreground);
+}
+
+.title_button {
+  font-family: var(--font-fustat);
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 10px;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.trust_title {
+  font-family: var(--font-fustat);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 12px;
+  letter-spacing: -0.05em;
+  color: var(--color-foreground);
+}
+
+.hero_option {
+  font-family: var(--font-fustat);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 36px;
+  letter-spacing: -0.05em;
+  color: var(--color-foreground);
+}
+
+.dot {
+  background-color: var(--color-system-green);
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: -2px;
+  animation: blink 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.cta_note {
+  font-size: 12px;
+  color: var(--color-system-green);
+  font-family: var(--font-fustat);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-direction: row;
+}
+
+.cta_title {
+  font-family: var(--font-ibarra-italic);
+  font-size: 32px;
+  line-height: 28px;
+  letter-spacing: -0.05em;
+  color: var(--color-foreground);
+}
+
+/* ---------- Title buttons ---------- */
+
+.mode_button {
+  display: grid;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--color-foreground);
+}
+
+/* base and fill layers sit exactly on top of each other */
+.layer {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 32px;
+  border: 1px solid color-mix(in srgb, var(--color-foreground) 50%, transparent);
+}
+
+/* same glass look as the "Get a Free Idea Consultancy" button */
+.base {
+  background: color-mix(in srgb, #FFF9F2 2%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.title_dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+/* reveals from the left edge of the button to the right edge */
+.fill {
+  background: var(--color-foreground);
+  border-color: var(--color-foreground);
+  color: #000;
+  clip-path: inset(0 100% 0 0);
+  animation: fill 8s linear forwards;
+}
+
+@keyframes fill {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* ---------- Word-by-word text ---------- */
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+  opacity: 0;
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* blur clears at 80% of the duration; the movement finishes at 100% */
+@keyframes rise {
+  0%   { opacity: 0; transform: translateY(100%); filter: blur(8px); }
+  80%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ---------- Tablet and below ---------- */
+@media (max-width: 1024px) {
+  .para         { font-size: 12px; line-height: 16px; }
+  .hero_title   { font-size: 24px; line-height: 20px; }
+  .hero_option  { font-size: 32px; line-height: 28px; }
+  .cta_title    { font-size: 24px; line-height: 20px; }
+  .trust_title  { font-size: 8px;  line-height: 12px; }
+  .cta_note     { font-size: 8px;  gap: 8px; }
+  .title_button { font-size: 8px;  line-height: 8px; }
+  .dot          { width: 6px; height: 6px; }
+  .layer        { gap: 4px; padding: 8px; }
+}
