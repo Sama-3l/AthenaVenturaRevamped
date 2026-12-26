@@ -125,7 +125,7 @@
   border-color: var(--color-foreground);
   color: #000;
   clip-path: inset(0 100% 0 0);
-  animation: fill 8s linear forwards;
+  animation: fill 6s linear forwards;
 }
 
 @keyframes fill {
