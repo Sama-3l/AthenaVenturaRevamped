@@ -8,7 +8,7 @@ export default function SelectedWorks() {
     <div className='flex flex-col gap-6'>
         <h2 className={styles.hero_title}>Selected Works</h2>
         <div className='-mx-8'>
-            <ImageCarousel dimension={400} images={["/PaisaRupay/paisa_rupay_showcase_1.png", "/Cricklo/cricklo_1.png", "/Oruphones/oruphones_2.png", "/District/district_1.png", "/BetterSplit/bettersplit_image.png"]}/> 
+            <ImageCarousel dimension={400} images={["/PaisaRupay/paisa_rupay_showcase_1.png", "/Cricklo/cricklo_1.png", "/Oruphones/oruphones_2.png", "/District/district_1.png", "/Bettersplit/bettersplit_image.png"]}/> 
         </div>
     </div>
   )
