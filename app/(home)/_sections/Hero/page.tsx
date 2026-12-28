@@ -198,7 +198,7 @@ export default function HeroSection() {
                 {/* The floating CTA buttons line themselves up with this spot (40px below the title) */}
                 <div id="cta-anchor" className="mt-10 h-12" />
 
-                <div className="relative z-10 w-full px-8 max-sm:px-4 pt-10 pb-32">
+                <div className="relative z-10 w-full pt-10 pb-32">
                     <SelectedWorks />
                 </div>
             </div>

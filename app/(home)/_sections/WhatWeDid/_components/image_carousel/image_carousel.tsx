@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import styles from './styles/image_carousel.module.css'
 
-export default function ImageCarousel({images, dimension = 300} : {images : string[], dimension?: number}) {
+export default function ImageCarousel({images, dimension = 300, mobileDimension = 250} : {images : string[], dimension?: number, mobileDimension?: number}) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [hovered, setHovered] = useState(false)
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 })

@@ -5,11 +5,9 @@ import ImageCarousel from '../WhatWeDid/_components/image_carousel/image_carouse
 
 export default function SelectedWorks() {
   return (
-    <div className='flex flex-col gap-6'>
+    <div className='flex flex-col gap-6 w-full'>
         <h2 className={styles.hero_title}>Selected Works</h2>
-        <div className='-mx-8'>
-            <ImageCarousel dimension={400} images={["/PaisaRupay/paisa_rupay_showcase_1.png", "/Cricklo/cricklo_1.png", "/Oruphones/oruphones_2.png", "/District/district_1.png", "/Bettersplit/bettersplit_image.png"]}/> 
-        </div>
+        <ImageCarousel dimension={400} images={["/PaisaRupay/paisa_rupay_showcase_1.png", "/Cricklo/cricklo_1.png", "/Oruphones/oruphones_2.png", "/District/district_1.png", "/Bettersplit/bettersplit_image.png"]}/> 
     </div>
   )
 }
