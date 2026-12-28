@@ -30,6 +30,10 @@
   white-space: nowrap;
 }
 
+.title_button_active{
+  font-weight: 900;
+}
+
 .trust_title {
   font-family: var(--font-fustat);
   font-weight: 700;
@@ -56,10 +60,6 @@
   flex-shrink: 0;
   margin-top: -2px;
   animation: blink 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-
-.title_button_active{
-  font-weight: 900;
 }
 
 .cta_note {
@@ -152,6 +152,12 @@
   .word {
     opacity: 1;
     animation: none;
+  }
+}
+
+@media (width < 1024px) {
+  .title_button {
+    padding-top: 1.5px;
   }
 }
 

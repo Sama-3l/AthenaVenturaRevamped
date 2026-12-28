@@ -189,7 +189,7 @@ export default function HeroSection() {
                 </div>
 
                 <h2
-                    className={`w-full px-4 text-center mt-25 max-lg:mt-20 max-sm:mt-16 ${styles.cta_title}`}
+                    className={`w-full px-4 text-center mt-25 max-lg:mt-20 max-sm:mt-10 ${styles.cta_title}`}
                     aria-label={CONTENT[active].cta.join(' ')}
                 >
                     <AnimatedWords key={active} lines={CONTENT[active].cta} />
@@ -198,7 +198,7 @@ export default function HeroSection() {
                 {/* The floating CTA buttons line themselves up with this spot (40px below the title) */}
                 <div id="cta-anchor" className="mt-10 h-12" />
 
-                <div className="relative z-10 w-full pt-10 pb-32">
+                <div className="relative z-10 w-full pt-10 max-sm:pt-12 pb-32">
                     <SelectedWorks />
                 </div>
             </div>
